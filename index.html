@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DecodeLabs | Intern Systems Dashboard</title>
+  <!-- Google Fonts for Modern Tech Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background decorative elements for premium glassmorphic depth -->
+  <div class="glow-sphere glow-sphere-1"></div>
+  <div class="glow-sphere glow-sphere-2"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="spinner"></div>
+    <p>Processing request...</p>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-logo">
+        <span class="logo-accent"></span>
+        <h1>DECODE<span>LABS</span></h1>
+      </div>
+      <div class="header-tag">
+        <span class="pulse-indicator"></span>
+        <p>SYSTEM MASTER PHASE: INTEGRATED API</p>
+      </div>
+    </header>
+
+    <!-- Stats Panel -->
+    <section class="stats-panel">
+      <div class="stat-card">
+        <div class="stat-icon icon-total"></div>
+        <div class="stat-info">
+          <span class="stat-label">Total Registrations</span>
+          <span id="statTotal" class="stat-value">0</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon icon-active"></div>
+        <div class="stat-info">
+          <span class="stat-label">Active Interns</span>
+          <span id="statActive" class="stat-value">0</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon icon-pending"></div>
+        <div class="stat-info">
+          <span class="stat-label">Pending Reviews</span>
+          <span id="statPending" class="stat-value">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Workspace Grid -->
+    <main class="workspace-grid">
+      
+      <!-- Left Column: Registration Form -->
+      <section class="form-section">
+        <div class="glass-card">
+          <div class="card-header">
+            <h2>Intern Registration</h2>
+            <p>Deploy a new intern record to the database</p>
+          </div>
+          
+          <form id="registrationForm" novalidate>
+            <div class="form-group">
+              <label for="regName">Full Name</label>
+              <input type="text" id="regName" placeholder="e.g. Alex Rivera" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="regEmail">Work Email</label>
+              <input type="email" id="regEmail" placeholder="e.g. alex.r@decodelabs.tech" required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regContact">Contact Number</label>
+                <input type="tel" id="regContact" placeholder="e.g. +91 90000 00000" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="regStatus">Initial Status</label>
+                <select id="regStatus">
+                  <option value="Active">Active</option>
+                  <option value="Pending">Pending</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="regRole">Role / Domain Assignment</label>
+              <input type="text" id="regRole" placeholder="e.g. Full Stack Developer Intern" required>
+            </div>
+
+            <div class="form-group">
+              <label for="regSkills">Core Skills <span class="label-helper">(comma separated)</span></label>
+              <input type="text" id="regSkills" placeholder="e.g. React, Node.js, CSS, Python">
+            </div>
+
+            <div class="form-group">
+              <label for="regStartDate">Start Date</label>
+              <input type="date" id="regStartDate">
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <span class="btn-text">Submit Registration</span>
+              <span class="btn-glow"></span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Right Column: Database Records -->
+      <section class="records-section">
+        <div class="glass-card full-height">
+          <div class="records-header">
+            <div class="header-title">
+              <h2>Intern Database Records</h2>
+              <p>Active registry stored on local cognitive vault</p>
+            </div>
+            <!-- Search & Filters -->
+            <div class="search-bar">
+              <input type="text" id="searchInput" placeholder="Search by name, role, email, or skills...">
+              <span class="search-icon"></span>
+            </div>
+          </div>
+
+          <!-- Empty State Container -->
+          <div id="emptyState" class="empty-state hidden">
+            <div class="empty-icon"></div>
+            <h3>No Records Discovered</h3>
+            <p>Database queries returned empty sets. Register a new intern or refine search criteria.</p>
+            <button id="resetSearchBtn" class="btn btn-secondary">Clear Filter</button>
+          </div>
+
+          <!-- Intern Cards List -->
+          <div id="internsList" class="cards-list">
+            <!-- Dynamic Cards Injected Here -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL: Update Profile (PUT) -->
+  <div id="editProfileModal" class="modal-wrapper">
+    <div class="modal-backdrop" onclick="closeEditModal()"></div>
+    <div class="modal-card glass-card">
+      <div class="card-header">
+        <div class="header-flex">
+          <h2>Modify Profile Record</h2>
+          <span class="intern-id-badge" id="editModalIdBadge">INT-XXXX</span>
+        </div>
+        <p>Overwrites entire database schema values for this record (PUT method)</p>
+      </div>
+      
+      <form id="editProfileForm" novalidate>
+        <input type="hidden" id="editInternId">
+        
+        <div class="form-group">
+          <label for="editName">Full Name</label>
+          <input type="text" id="editName" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="editEmail">Work Email</label>
+          <input type="email" id="editEmail" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editContact">Contact Number</label>
+            <input type="tel" id="editContact" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="editStatus">Status</label>
+            <select id="editStatus">
+              <option value="Active">Active</option>
+              <option value="Pending">Pending</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="editRole">Role / Domain Assignment</label>
+          <input type="text" id="editRole" required>
+        </div>
+
+        <div class="form-group">
+          <label for="editSkills">Core Skills <span class="label-helper">(comma separated)</span></label>
+          <input type="text" id="editSkills">
+        </div>
+
+        <div class="form-group">
+          <label for="editStartDate">Start Date</label>
+          <input type="date" id="editStartDate">
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <span class="btn-text">Save Changes (PUT)</span>
+            <span class="btn-glow"></span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Update Contact Only (PATCH) -->
+  <div id="editContactModal" class="modal-wrapper">
+    <div class="modal-backdrop" onclick="closeContactModal()"></div>
+    <div class="modal-card glass-card modal-small">
+      <div class="card-header">
+        <div class="header-flex">
+          <h2>Update Contact Info</h2>
+          <span class="intern-id-badge" id="editContactIdBadge">INT-XXXX</span>
+        </div>
+        <p>Partially modifies contact number for this record (PATCH method)</p>
+      </div>
+      
+      <form id="editContactForm" novalidate>
+        <input type="hidden" id="editContactInternId">
+        
+        <div class="form-group">
+          <label for="editContactField">New Contact Number</label>
+          <input type="tel" id="editContactField" placeholder="e.g. +91 90000 00000" required>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeContactModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <span class="btn-text">Update Contact (PATCH)</span>
+            <span class="btn-glow"></span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Javascript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>

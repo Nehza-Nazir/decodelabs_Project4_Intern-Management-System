@@ -1,0 +1,57 @@
+[
+  {
+    "id": "INT-2026-001",
+    "name": "Sara",
+    "email": "sarah.j@decodelabs.tech",
+    "contact": "+91 98765 43210",
+    "role": "Frontend Developer Intern",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React"
+    ],
+    "startDate": "2026-06-01",
+    "status": "Active"
+  },
+  {
+    "id": "INT-2026-002",
+    "name": "Mehar Anjum",
+    "email": "arjun.m@decodelabs.tech",
+    "contact": "+91 87654 32109",
+    "role": "Backend Engineer Intern",
+    "skills": [
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "SQL"
+    ],
+    "startDate": "2026-06-10",
+    "status": "Active"
+  },
+  {
+    "id": "INT-2026-004",
+    "name": "Nehza Nazir",
+    "email": "bintaenazir@gmail.com",
+    "contact": "+923000001111",
+    "role": "full stack",
+    "skills": [
+      "react",
+      "node.js"
+    ],
+    "startDate": "2026-02-07",
+    "status": "Active"
+  },
+  {
+    "id": "INT-2026-005",
+    "name": "warda Nazir",
+    "email": "ward@gmail.com",
+    "contact": "0300 00000",
+    "role": "UX/UI",
+    "skills": [
+      "Figma"
+    ],
+    "startDate": "2026-01-08",
+    "status": "Active"
+  }
+]
